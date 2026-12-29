@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>需要连接电脑</title><link rel="stylesheet" href="../css/health.css"></head>
+<body><main class="page stack">
+<h1 id="label"></h1><section class="card stack">
+<h2>此功能需要电脑服务</h2><p class="sub">你正在使用本机记录。通过 USB 连接电脑并登录后，就能使用这项功能。切换模式会保留本机记录。</p>
+<a href="../phone.html" target="_top" class="primary">查看连接方法</a><a href="../index.html" target="_top" class="soft">返回今日</a>
+</section></main>
+<script>document.getElementById('label').textContent=new URLSearchParams(location.search).get('title')||'离线模式';</script>
+</body></html>

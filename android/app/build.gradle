@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cn.diabetes.daily'
+    compileSdk 35
+    defaultConfig {
+        applicationId "cn.diabetes.daily"
+        minSdk 26
+        targetSdk 34
+        versionCode 7
+        versionName "0.2.5"
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir("mobileAssets"))
+}
+def stage = tasks.register("stageFrontend", Exec) {
+    workingDir rootProject.projectDir
+    commandLine((System.getenv("PYTHON") ?: "python"), "stage.py")
+    inputs.dir("../web")
+    inputs.files(fileTree("../../Assistant") { exclude ".git/**", "**/*.zip" })
+    inputs.file("../stage.py")
+    outputs.dir(layout.buildDirectory.dir("mobileAssets"))
+}
+tasks.named("preBuild").configure { dependsOn(stage) }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>糖尿病智能助手</title><link rel="stylesheet" href="css/health.css">
+<style>
+body{background:linear-gradient(180deg,#def4ed,transparent 76%);min-height:100vh}
+main.page{max-width:540px;padding-top:clamp(22px,7vh,72px)}
+header{padding:24px;border-radius:24px;min-height:192px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#065851f0,#06585142),url(img/daybreak.svg) center/cover;color:white}
+h1{margin:10px 0 4px;font-size:1.65rem}
+header svg{width:48px;height:48px}
+.card.stack{gap:12px}
+#status:empty{display:none}
+</style></head>
+<body><main class="page stack">
+<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#16a596"/><path d="M20 32C-4 16 12 5 20 14C28 5 44 16 20 32Z" fill="white"/><path d="M6 21H15L18 16L22 25L25 21H34" stroke="#0d9488" stroke-linejoin="round" stroke-width="2" fill="none"/></svg>
+<h1>糖尿病智能助手</h1><p>从今天的饮食和运动开始</p></header>
+<section class="card stack"><h2>本机记录</h2><p class="sub">手动安排三餐和运动，打卡后查看日历与近七天统计。记录只保存在此手机，卸载后会丢失。</p>
+<button class="primary" id="local">进入离线模式</button></section>
+<section class="card stack"><h2>连接电脑</h2><p class="sub">通过 USB 连接自己的电脑，使用原有账号、生活建议、知识库和 AI 咨询。两种模式的数据相互独立。</p>
+<button class="soft" id="online">检测连接并登录</button><p id="status" class="issue" role="status"></p>
+<details><summary>怎么连接？</summary><p class="sub">在手机开启 USB 调试，用数据线连接可信电脑并授权。在项目的 android 文件夹运行 connect.cmd，等服务就绪后再次检测。用完后请关闭 USB 调试。</p></details></section>
+<p class="sub center">内部测试版 · 请使用测试账号及示例数据</p>
+</main><script>
+const online=document.getElementById('online');
+const statusLabel=document.getElementById('status');
+const local=document.getElementById('local');
+function start(user) {
+    sessionStorage.clear();
+    if(user) localStorage.setItem('user',JSON.stringify(user));
+    else localStorage.removeItem('user');
+    location.replace(user?'index.html':'login.html');
+}
+local.onclick=()=>start({user_id:-1,username:'本机用户',offline:true});
+online.onclick=async()=>{
+    online.disabled=local.disabled=true;
+    online.textContent='检测中…';
+    statusLabel.textContent='';
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),4500);
+    try {
+        const res=await fetch('/api/mobile/status',{signal:controller.signal,cache:'no-store'});
+        const data=await res.json();
+        if (!res.ok || data.app!=='diabetes-daily' || data.protocol!==1) throw Error();
+        if (!data.streaming) {
+            statusLabel.textContent='电脑后端版本过旧，请关闭原后端窗口，重新运行新版 connect.cmd。';
+            return;
+        }
+        start(null);
+    } catch {
+        statusLabel.textContent='没有连接到电脑服务。请检查数据线和 connect.cmd，或先使用本机记录。';
+    } finally {
+        clearTimeout(timer);
+        online.disabled=local.disabled=false;
+        online.textContent='检测连接并登录';
+    }
+};
+</script></body></html>
