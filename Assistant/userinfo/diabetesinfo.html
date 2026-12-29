@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>健康档案 · 糖尿病智能助手</title>
+  <link rel="stylesheet" href="../css/all.min.css">
+  <link rel="stylesheet" href="../css/health.css">
+  <link rel="stylesheet" href="../scheme/css/form.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/user.js"></script>
+  <script defer src="../js/health.js"></script>
+  <script defer src="js/diabetesinfo.js"></script>
+</head>
+<body class="health">
+<main class="page narrow">
+  <header class="bar"><div class="row"><a class="back" id="back" href="../index.html?tab=records&view=profile" aria-label="返回"><i class="fas fa-arrow-left"></i></a><h1>健康档案</h1></div></header>
+  <form id="profile" class="stack" hidden>
+    <section class="card stack">
+      <fieldset><legend>您是否已确诊糖尿病？</legend>
+        <div class="row">
+          <label class="choice"><input type="radio" name="diagnosed" value="否" required>否</label>
+          <label class="choice"><input type="radio" name="diagnosed" value="是" required>是</label>
+        </div>
+      </fieldset>
+      <label id="typeRow" hidden>糖尿病类型
+        <select name="kind" disabled required>
+          <option value="">请选择类型</option><option>1型糖尿病</option><option>2型糖尿病</option><option>妊娠糖尿病</option><option>其他类型</option>
+        </select>
+      </label>
+    </section>
+    <section class="card stack">
+      <h2>基本信息</h2>
+      <div class="fields">
+        <label>年龄（岁）<input name="age" type="number" inputmode="numeric" min="1" required></label>
+        <fieldset><legend>性别</legend><div class="row">
+          <label class="choice"><input type="radio" name="sex" value="男" required>男</label>
+          <label class="choice"><input type="radio" name="sex" value="女" required>女</label>
+        </div></fieldset>
+        <label>身高（cm）<input name="height" type="number" min="0.1" step="any" inputmode="decimal" required></label>
+        <label>体重（kg）<input name="weight" type="number" min="0.1" step="any" inputmode="decimal" required></label>
+        <fieldset id="pregnancy" hidden disabled><legend>是否在妊娠期？</legend><div class="row">
+          <label class="choice"><input type="radio" name="isPregnancy" value="是" required>是</label>
+          <label class="choice"><input type="radio" name="isPregnancy" value="否" required>否</label>
+        </div></fieldset>
+      </div>
+    </section>
+    <section class="card stack">
+      <h2>其他信息 <small>选填</small></h2>
+      <div class="fields">
+        <label>腰围（cm）<input name="waistline" type="number" min="0.1" step="any" inputmode="decimal"></label>
+        <label>收缩压（mmHg）<input name="systolicPressure" type="number" min="0.1" step="any" inputmode="decimal"></label>
+      </div>
+      <fieldset class="stack"><legend>家族病史</legend>
+        <label class="choice"><input type="checkbox" name="familyHistory" value="糖尿病">糖尿病（父母、兄弟姐妹或子女）</label>
+        <label class="choice"><input type="checkbox" name="familyHistory" value="高血压">高血压</label>
+        <label class="choice"><input type="checkbox" name="familyHistory" value="心脏病">心脏病</label>
+        <label>其他病史<input name="other" type="text" maxlength="220" placeholder="如有，请填写"></label>
+      </fieldset>
+    </section>
+    <p class="issue" id="issue" role="alert"></p>
+    <button class="primary" id="save">保存档案</button>
+  </form>
+  <div id="loading"><p class="card state busy">正在读取档案…</p></div>
+</main>
+</body>
+</html>

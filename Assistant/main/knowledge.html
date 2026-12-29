@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>健康知识 · 糖尿病智能助手</title>
+<link rel="stylesheet" href="../css/all.min.css">
+<link rel="stylesheet" href="../css/health.css">
+<link rel="stylesheet" href="../css/model-markdown.css">
+<link rel="stylesheet" href="css/knowledge.css">
+<script defer src="../js/api.js"></script>
+<script defer src="../js/user.js"></script>
+<script defer src="../js/health.js"></script>
+<script defer src="../js/markdown-it.min.js"></script>
+<script defer src="../js/model-markdown.js"></script>
+<script defer src="js/knowledge.js"></script>
+<script defer src="js/main.js"></script>
+</head><body class="health">
+<main class="page">
+<header class="bar"><h1>健康知识</h1><button class="soft" id="collection" aria-pressed="false"><i class="far fa-bookmark"></i><span id="collection-label">本机收藏</span></button></header>
+<div class="stack">
+    <label class="search-field"><i class="fas fa-magnifying-glass"></i><input id="search" type="search" maxlength="80" placeholder="搜索文章标题和摘要" aria-label="搜索文章标题和摘要"></label>
+    <section id="types"><h2>认识糖尿病</h2><div id="type-list"><p class="sub busy">正在读取类型…</p></div></section>
+    <section class="stack">
+        <div class="between"><h2 id="heading">科普文章</h2><small id="count" aria-live="polite"></small></div>
+        <div class="filters" id="filters"></div>
+        <div class="articles" id="articles"><div class="card state busy">正在读取文章…</div></div>
+    </section>
+</div></main>
+</body></html>

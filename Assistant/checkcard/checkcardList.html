@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>健康记录 · 糖尿病智能助手</title>
+  <link rel="stylesheet" href="../css/all.min.css">
+  <link rel="stylesheet" href="../css/health.css">
+  <link rel="stylesheet" href="css/checkcardList.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/user.js"></script>
+  <script defer src="../js/health.js"></script>
+  <script defer src="../js/checkins.js"></script>
+  <script defer src="js/checkcardList.js"></script>
+</head>
+<body class="health">
+<main class="page">
+  <header class="bar"><h1>健康记录</h1></header>
+  <div class="records-grid">
+    <section class="card stack month">
+      <div class="between">
+        <button id="previous-month" class="back" aria-label="上个月"><i class="fas fa-chevron-left"></i></button>
+        <input type="month" id="checkin-month" aria-label="选择打卡月份">
+        <button id="next-month" class="back" aria-label="下个月"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      <div id="overview" hidden>
+        <div class="stats">
+          <div><b id="days"></b>打卡天数</div><div><b id="food"></b>饮食完成</div><div><b id="sport"></b>运动完成</div>
+        </div>
+        <div id="calendar" aria-label="打卡日历"></div>
+        <div class="between"><small><i class="dot"></i> 有打卡记录</small><button id="all" class="link">查看整月</button></div>
+      </div>
+      <div class="between"><button id="latest-checkins" class="link" hidden>最近有记录的月份</button><button id="current" class="link" hidden>回到本月</button></div>
+    </section>
+    <section>
+      <h2 id="selected">打卡明细</h2>
+      <p id="checkin-status" class="sub" role="status"></p>
+      <div id="cardList" class="stack"></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

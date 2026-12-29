@@ -1,0 +1,32 @@
+#categories {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.category {display:flex;flex-direction:column;align-items:start;gap:3px;position:relative;isolation:isolate;overflow:hidden;padding:20px 16px;border-radius:20px;background:#fff0d8;color:#8d4b0e;border:2px solid transparent;text-align:left}
+.category:nth-child(2){background:#d8f4ea;color:#0a6c59}
+.category:nth-child(3){background:#eae6ff;color:#5845a1}
+.category:nth-child(4){background:#e0effe;color:#2d619c}
+.category[aria-pressed=true]{border-color:currentColor}
+.category:before {content:"";position:absolute;right:-21px;top:-24px;width:106px;height:106px;border-radius:50%;background:#ffffff56;box-shadow:0 0 0 14px #ffffff36;z-index:-1}
+.category .picture {width:88px;aspect-ratio:120/104;align-self:flex-end;margin-bottom:6px;background:url('../../img/routines.svg') left center/400% 100% no-repeat;transition:transform .25s}
+.category:nth-child(2) .picture {background-position:33.333% center}
+.category:nth-child(3) .picture {background-position:66.667% center}
+.category:nth-child(4) .picture {background-position:right center}
+.category[aria-pressed=true] .picture {transform:translateY(-3px) rotate(-4deg)}
+.category strong {font-size:1.18rem}
+.category span {font-size:.88rem}
+#questions {margin-top:9px}
+#recommend {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#recommend>.wide {grid-column:1/-1}
+#recommend a.card {display:flex;flex-direction:column;align-items:start;gap:9px}
+#recommend .sub,.preview {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#saved summary {list-style:none;cursor:pointer}
+#saved details[open] .preview {display:none}
+#saved .reading {margin-block:18px}
+#saved summary .chev {margin-left:12px}
+#saved details[open] .chev {transform:rotate(180deg)}
+#saved .actions {margin-top:10px}
+@media(max-width:670px){
+ #categories {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .category {padding:13px}
+ .category .picture {width:64px;margin-bottom:0}
+ .category:before {width:76px;height:76px}
+ #recommend {grid-template-columns:1fr}
+}

@@ -1,0 +1,40 @@
+body {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif!important;color:#163537;background-color:#f4f8f8!important;margin:0 auto!important;max-width:800px}
+body .text-primary,body .text-blue-600,header a,nav a {color:#087a70!important}
+body .bg-primary,body .bg-black,body .bg-blue-600 {background-color:#087a70!important}
+body .bg-blue-50 {background-color:#e5f7f2!important}
+body .rounded-button {border-radius:12px!important}
+body .shadow-md,body .shadow-lg {box-shadow:0 2px 12px #1635370c!important}
+body .rounded-lg {border-radius:16px}
+body .border-primary {border-color:#0d9488!important}
+body .text-gray-400 {color:#63777b}
+body button:focus-visible,body a:focus-visible {outline:3px solid #45bfb3}
+body .spinner {border-color:#0d9488;border-top-color:transparent}
+body .loading-text {color:#087a70}
+body>header.fixed>div,body>nav.fixed>div {max-width:800px;margin:auto}
+body .message-avatar,body .ai-avatar {border-color:#c9ebe3}
+body .msg,body .chat-bubble p,body #messageInput {font-size:1rem;overflow-wrap:anywhere}
+body .chat-bubble {max-width:min(70vw,540px)}
+body .input-container {max-width:768px;margin:auto}
+body .send-btn {width:44px;height:44px}
+body #clearChatBtn {min-width:40px}
+body .send-btn.hidden {display:none}
+body #messages-container {overscroll-behavior:contain}
+body .chat-shell {height:100dvh}
+body .chat-head {background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #e1eae9}
+body .chat-head p {font-size:.87rem;color:#607478}
+body .chat-head h1 {font-size:1.25rem;font-weight:bold}
+body .chat-head a {min-width:32px}
+body .chat-head button {min-height:44px}
+body .chat-shell>.fixed.bottom-0 {position:static;border-top:1px solid #e1eae9}
+body .chat-shell #messages-container {padding-bottom:16px}
+body .chat-shell #messages-container>div>div {min-width:0}
+body .chat-shell .input-container input {width:100%;background:transparent}
+body .chat-shell .input-container>div {min-width:0}
+body .chat-shell .input-container {padding-bottom:env(safe-area-inset-bottom)}
+body.knowledge {background:#f4f8f8}
+body.knowledge .article-item {display:block}
+body.knowledge .article-item h3 {font-size:1rem}
+body.knowledge .article-item p {font-size:.9rem}
+body.knowledge .doctor-card .btn {color:white!important}
+body.knowledge .doctor-card .btn:hover {background:#06645c}
+body.knowledge .doctor-card .text-xs {font-size:.875rem}

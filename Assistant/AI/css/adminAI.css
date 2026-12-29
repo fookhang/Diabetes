@@ -1,0 +1,65 @@
+body {
+    background-color: #F5F5F5;
+}
+
+.nav-shadow {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+h3 {
+    color: #143d47;
+    border-bottom: 1px solid #dee9e7;
+    padding-bottom: 10px;
+}
+main { max-width: 56rem; padding-bottom: 2rem; }
+#adminHelp { color: #31545c; margin-bottom: 12px; }
+#adminQuery { padding-right: 50px; font-size: 16px; }
+#btn { width: 44px; height: 44px; right: 2px; color: #007563; }
+#status, #message { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+#status { color: #006755; font-weight: 600; }
+[aria-live] > div { align-items: baseline; }
+[aria-live] span:first-child { flex-shrink: 0; }
+#retryUsername {
+    background: #007563;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    width: 100%;
+}
+#dataTableContainer { color: #153641; font-size: 17px; line-height: 1.55; }
+#dataTableContainer dl {
+    display: grid;
+    grid-template-columns: minmax(5em, 30%) minmax(0, 1fr);
+}
+#dataTableContainer dt, #dataTableContainer dd {
+    padding: 12px 6px;
+    border-bottom: 1px solid #e7efed;
+    overflow-wrap: anywhere;
+}
+#dataTableContainer dt { font-size: 16px; color: #47646a; }
+#dataTableContainer dd { font-weight: 500; user-select: text; }
+#dataTableContainer th, #dataTableContainer td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 10px;
+    min-width: 5.5em;
+    max-width: 18em;
+    overflow-wrap: anywhere;
+}
+#dataTableContainer th { white-space: nowrap; color: #105d54; background: #e3f4ef; }
+#dataTableContainer tr:nth-child(even) { background: #f5f9f9; }
+#operationLogs { overflow-wrap: anywhere; }
+#accountPanel { margin-top: 14px; border-top: 1px solid #dee9e7; padding-top: 12px; }
+#accountIdentity { font-size: 17px; font-weight: 600; color: #143d47; overflow-wrap: anywhere; }
+#accountSections { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+#accountSections button { background: #edf5f4; color: #135f57; min-height: 44px; padding: 8px 12px; border-radius: 9px; }
+#accountSections button[aria-pressed="true"] { color: white; background: #007563; }
+#accountPanel small { color: #47646a; }
+#dataTableContainer details { border-bottom: 1px solid #dee9e7; }
+#dataTableContainer summary { cursor: pointer; padding: 13px 0; color: #105d54; font-weight: 600; overflow-wrap: anywhere; }
+#dataTableContainer dd { white-space: pre-wrap; }

@@ -1,0 +1,60 @@
+.avatar img {display:block;width:50px;height:50px;object-fit:cover;border:3px solid white;border-radius:50%;box-shadow:0 1px 6px #193e401c}
+#hello {margin-top:3px}
+#calendar {font-weight:500}
+.hero {position:relative;isolation:isolate;overflow:hidden;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:clamp(20px,4vw,34px);color:white;min-height:174px}
+.hero {background:#086860 url('../../img/daybreak.svg') right center/auto 100% no-repeat}
+.hero>div:first-child {text-shadow:0 1px 4px #00493f66;max-width:62%}
+.hero .primary {text-shadow:none}
+.ring {background:#07645daa;border-radius:50%;box-shadow:0 0 0 8px #ffffff17}
+.hero h2 {font-size:1rem;color:#d7faf3;font-weight:500}
+.hero strong {display:block;font-size:clamp(1.45rem,4vw,2rem);line-height:1.38;letter-spacing:-.02em;margin:6px 0}
+.hero p {font-size:.94rem;color:#ebfffc}
+.hero .primary {margin-top:18px;background:white;color:#086d64}
+.hero .primary:hover {background:#dcfcf5}
+
+.ring {display:grid;place-items:center;width:clamp(98px,25vw,138px);flex:none;position:relative;aspect-ratio:1}
+.ring svg {position:absolute;inset:0;width:100%;transform:rotate(-90deg);fill:none;stroke:#ffffff30;stroke-width:8}
+.ring .arc {stroke:#b9f5ce;stroke-linecap:round}
+.ring b {font-size:1.9rem;line-height:1.15}
+.ring small {display:block;color:#e7faf5;font-size:.84rem}
+.plan-grid {display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan-card {display:flex;flex-direction:column;padding:20px}
+.plan-card header {padding-bottom:15px}
+.plan-card footer {padding-top:15px;margin-top:auto;flex-wrap:wrap}
+.plan-card footer button {flex:1;min-width:88px}
+.plan-card footer span+button {flex:0 0 auto}
+#today .plan-card footer {padding-top:12px}
+
+.plan-grid .plan-card:only-child {grid-column:1/-1}
+.guide {display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.guide h2 {grid-column:1/-1}
+.meals {flex-wrap:wrap;margin-bottom:14px}
+.meals button {min-width:48px}
+.meal-detail,.exercise {padding-bottom:16px}
+.exercise {padding-block:13px;border-top:1px solid var(--line)}
+.exercise summary {list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:36px}
+.exercise summary::-webkit-details-marker{display:none}
+.exercise i {font-size:.8rem;color:var(--muted)}
+.exercise[open] i {transform:rotate(180deg)}
+.plan-card time {font-size:.91rem;color:var(--muted);margin-left:auto}
+.plan-card .detail {color:#415e5e;line-height:1.85;margin-top:8px}
+@media(max-width:700px){
+ .plan-grid,.guide {grid-template-columns:1fr;gap:14px}
+ .hero {min-height:158px;background-image:linear-gradient(90deg,#06635dea,transparent 100%),url('../../img/daybreak.svg');background-size:cover,auto 100%}
+ .hero>div:first-child{max-width:68%}
+ .plan-card{padding:16px}
+ .plan-card header {padding-bottom:12px}
+}
+@media(max-width:360px){.hero{padding:16px}.ring b{font-size:1.55rem}.hero strong{font-size:1.16rem}}
+
+.avatar {flex:none}
+.hero[role=status] strong {font-size:1.2rem}
+.hero[role=status] > div:first-child {max-width:90%}
+.meal-detail,.exercise,.hero {overflow-wrap:anywhere}
+@media(max-width:400px){
+ .hero .primary {font-size:.94rem}
+ .plan-card header .tile {width:39px;height:39px}
+ .plan-card header .row {gap:9px}
+ .plan-card header small {font-size:.8rem}
+ .plan-card footer .chip {font-size:.83rem}
+}

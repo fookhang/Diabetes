@@ -1,0 +1,67 @@
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.checkbox-container {
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+}
+
+.checkbox-container input:checked ~ .checkbox {
+    border-color: #445eef;
+    background-color: #445eef;
+}
+
+.checkbox-container input:checked ~ .checkbox-checkmark {
+    display: flex;
+}
+
+.checkbox-container:hover .checkbox {
+    border-color: #445eef;
+}
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+}
+
+.login-submit:disabled {
+    cursor: wait;
+    opacity: .8;
+}
+
+.login-spinner {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    border: 2px solid rgba(255, 255, 255, .3);
+    border-top-color: currentColor;
+    border-right-color: currentColor;
+    border-radius: 50%;
+    animation: login-spin .7s linear infinite;
+}
+
+.login-spinner[hidden] {
+    display: none;
+}
+
+@keyframes login-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-spinner { animation: none; }
+}

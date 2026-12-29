@@ -1,0 +1,67 @@
+@tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+        
+        body {
+            font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        /* 自定义主题色 */
+        /* 修改后的主题色配置 */
+        :root {
+            --primary-color: #087a70;
+        }
+
+        /* 更新按钮和交互元素颜色 */
+        .btn {
+            border: 1px solid var(--primary-color); /* 使用主题色 */
+            background-color: var(--primary-color); /* 按钮背景色 */
+            color: white; /* 文字改为白色 */
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important; /* 加强权重 */
+        }
+        
+        .border-primary {
+            border-color: var(--primary-color);
+        }
+        .bg-primary {
+            background-color: var(--primary-color);
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .content-area {
+            padding-top: 4px;
+            padding-bottom: 10px;
+        }
+        .lb {
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        .btn{
+            border: 1px solid #087a70;
+            border-radius: 4px;
+            width: 92px;min-height: 40px;
+        }
+        .doctor-card { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+        .article-item { border-bottom: 1px solid #f0f0f0; }
+        .category-item { transition: all 0.2s ease; }
+        .category-item:hover { transform: translateY(-2px); }
+        i.fa-icon { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            width: 24px; 
+            height: 24px; 
+        }
+.knowledge-head {display:flex;align-items:center;justify-content:space-between;padding:16px;background:white}
+.knowledge-head h1 {font-size:1.25rem;font-weight:700}
+.knowledge-head a {color:#087a70;min-width:70px;min-height:44px;display:flex;align-items:center}
+.knowledge .doctor-card {height:auto;min-height:236px}
+.knowledge .doctor-card img {border-color:#c9ebe3}
+.knowledge .doctor-card .btn {border-radius:12px;font-size:14px}

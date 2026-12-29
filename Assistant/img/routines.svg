@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="104" viewBox="0 0 480 104" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<view id="food" viewBox="0 0 120 104"/>
+<view id="movement" viewBox="120 0 120 104"/>
+<view id="rest" viewBox="240 0 120 104"/>
+<view id="day" viewBox="360 0 120 104"/>
+<defs>
+ <linearGradient id="bowl" x2="1" y2=".3"><stop stop-color="#ffa961"/><stop offset="1" stop-color="#eb6d33"/></linearGradient>
+ <linearGradient id="shoe" x2="1" y2="1"><stop stop-color="#37cda6"/><stop offset="1" stop-color="#07817a"/></linearGradient>
+ <linearGradient id="moon" x2=".5" y2="1"><stop stop-color="#ac9bf9"/><stop offset="1" stop-color="#6952bf"/></linearGradient>
+ <linearGradient id="book" x2=".9" y2="1"><stop stop-color="#79b9fc"/><stop offset="1" stop-color="#386bbc"/></linearGradient>
+</defs>
+<g>
+ <ellipse cx="60" cy="91" rx="34" ry="5" fill="#cc6327" opacity=".15"/>
+ <path d="M83 54 100 13m-7 41 15-32" stroke="#99512e" stroke-width="5"/>
+ <path d="M45 59C8 67 5 32 25 36 18 12 48 17 54 35 61 5 94 12 80 31 108 29 92 63 70 59" fill="#59b782"/>
+ <path d="M32 32q15 6 19 23m18-31-9 30" stroke="#d3ef97" stroke-width="3"/>
+ <circle cx="40" cy="49" r="14" fill="#fc6753"/><circle cx="69" cy="48" r="16" fill="#fff9e7"/><circle cx="69" cy="48" r="9" fill="#ffbd33"/>
+ <path d="M17 53h86Q99 82 73 87v4H47v-4Q21 82 17 53" fill="url(#bowl)"/>
+ <path d="M19 55h82M30 64q4 9 13 13" stroke="#ffdfac" stroke-width="5"/>
+</g>
+<g transform="translate(120)">
+ <ellipse cx="63" cy="89" rx="41" ry="5" fill="#07817a" opacity=".16"/>
+ <path d="M10 31h20m-15-10h25M5 41h11" stroke="#4fc9a9" stroke-width="4"/>
+ <g transform="rotate(-13 60 60)">
+  <path d="M15 71q-2-24 10-42 17 15 27-3l5-6q12 24 30 30l16 6q8 4 6 18l-9 4H31Z" fill="url(#shoe)"/>
+  <path d="M14 66q34-4 56 1 16 3 39-3 4 12-5 14-32 7-53 1l-35-3Z" fill="white"/>
+  <path d="m54 34 9-5m-2 13 8-5m-1 13 9-5" stroke="#d5fff1" stroke-width="5"/>
+  <path d="M16 51q12 3 24 15l-26 1Z" fill="#0c7974"/>
+  <path d="m34 45 13 8 19-2-22 10Z" fill="#f6d667"/>
+ </g>
+ <path d="M84 10v12m-6-6h12" stroke="#1ba08f" stroke-width="4"/>
+</g>
+<g transform="translate(240)">
+ <path d="M68 8a40 40 0 1 0 32 57Q47 70 68 8" fill="url(#moon)"/>
+ <path d="M47 20Q29 29 30 47" stroke="#c9bffa" stroke-width="5"/>
+ <path d="M87 15q2 13 14 14-12 2-14 15-2-13-14-15 12-1 14-14M61 48l3 7 7 3-7 2-3 8-2-8-8-2 8-3" fill="#f9b947"/>
+ <circle cx="22" cy="20" r="4" fill="#a998ec"/>
+ <path d="M54 92C38 92 35 71 54 70 54 51 84 47 90 66 109 60 119 90 98 92Z" fill="#fff"/>
+ <path d="M56 90h39" stroke="#d4d2f6" stroke-width="4"/>
+</g>
+<g transform="translate(360) rotate(8 60 52)">
+ <rect x="25" y="12" width="70" height="83" rx="13" fill="url(#book)"/>
+ <rect x="31" y="21" width="57" height="65" rx="9" fill="white"/>
+ <path d="M45 10v15m29-15v15" stroke="#355b95" stroke-width="7"/>
+ <path d="M40 44h37M40 55h24m-24 11h12" stroke="#bddbfe" stroke-width="5"/>
+ <circle cx="85" cy="72" r="22" fill="#29b8a0"/>
+ <path d="m75 71 7 7 13-15" stroke="#fff" stroke-width="5"/>
+</g>
+</svg>

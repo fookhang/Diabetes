@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>智能咨询 · 糖尿病智能助手</title>
+<link rel="stylesheet" href="../css/all.min.css">
+<link rel="stylesheet" href="../css/health.css">
+<link rel="stylesheet" href="../css/model-markdown.css">
+<link rel="stylesheet" href="css/consult.css">
+<script defer src="../js/api.js"></script>
+<script defer src="../js/user.js"></script>
+<script defer src="../js/health.js"></script>
+<script defer src="../js/markdown-it.min.js"></script>
+<script defer src="../js/model-markdown.js"></script>
+<script defer src="../js/live-chat.js"></script>
+<script defer src="js/userAi.js"></script>
+</head><body class="health">
+<main class="page consult" id="consult">
+<header class="bar"><h1>智能咨询</h1><button id="clearChat" class="link" hidden>清空当前对话</button></header>
+<section id="assistant" hidden>
+    <div id="thread" role="log" aria-label="本机对话记录">
+        <section id="welcome">
+            <div class="bot-icon"><i class="fas fa-comment-medical"></i></div>
+            <h2>你好，想聊点什么？</h2>
+            <p class="sub">可以问我日常管理问题，也可以一起回顾你的打卡记录。</p>
+            <div id="prompts"></div>
+        </section>
+        <div id="messages"></div>
+    </div>
+    <footer>
+        <div class="between" id="tools"><a class="link" target="_top" href="../index.html?tab=advice">生活建议 ›</a>
+        <a class="link" target="_top" href="../index.html?tab=knowledge">健康知识 ›</a></div>
+        <div id="topic" class="note between" hidden><details><summary></summary><p class="sub"></p></details><button class="link" type="button">移除</button></div>
+        <form id="composer" class="row">
+            <textarea id="query" rows="1" maxlength="10000" placeholder="输入问题…" aria-label="输入问题"></textarea>
+            <button class="primary" id="send" disabled aria-label="发送"><i class="fas fa-arrow-up"></i></button>
+        </form>
+        <p class="center sub">AI 回复仅供参考，不能替代医生诊疗。</p>
+    </footer>
+</section>
+<section id="doctors" hidden>
+    <p class="note">以下均为 AI 模拟医师。选择一位开始咨询，对话分别保存在本机。</p>
+    <div id="profiles"></div>
+</section>
+</main>
+</body></html>

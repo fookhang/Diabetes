@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能管理</title>
+    <script src="../js/tailwindcss.js"></script>
+    <script src="../js/api.js?v=admin-sections-1"></script>
+    <script src="../js/user.js"></script>
+    <script src="../js/sweetalert2.all.min.js"></script>
+    <script src="../js/loading.js"></script>
+    <link rel="stylesheet" href="../css/all.min.css">
+    <link rel="stylesheet" href="../css/loading.css">
+    <script src="js/adminAI.js?v=admin-sections-1"></script>
+    <link rel="stylesheet" href="css/adminAI.css?v=admin-sections-1">
+</head>
+
+<body class="w-full min-h-screen mx-auto relative">
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-10 shadow-sm bg-white">
+        <div class="flex items-center justify-between px-4 py-3">
+            <a href="../mine/mine.html" target="_top" aria-label="返回账户与设置">
+                <i class="fas fa-chevron-left text-lg"></i>
+            </a>
+            <h1 class="text-lg font-medium">AI智能管理平台</h1>
+            <button type="button" id="showHelp" aria-label="查询帮助" aria-controls="adminHelp" aria-expanded="false">
+                <i class="fa-regular fa-circle-question text-lg"></i>
+            </button>
+        </div>
+    </header>
+    <main class="pt-[72px] px-4 w-full mx-auto">
+        <p id="adminHelp" hidden>例如“查询用户名为 admin 的健康档案”或“查询用户编号为 12 的近七天打卡”。查到账号后可切换类别。仅查询联机数据，请勿输入密码。</p>
+        <div class="mb-2">
+            <form class="relative" id="adminForm">
+                <input type="text" id="adminQuery" placeholder="例如：查询用户名为 admin 的用户信息" aria-label="管理指令" autocomplete="off" autocapitalize="none" spellcheck="false"
+                    class="w-full h-[48px] bg-white rounded-lg p-4 border-none input-shadow">
+                <button id="btn" type="submit" aria-label="提交指令" class="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+        <div class="space-y-4">
+            <div class="bg-white p-4 rounded-lg card-shadow">
+                <h3 class="text-base font-medium mb-3">执行结果</h3>
+                <div class="space-y-3" aria-live="polite">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600">状态：</span>
+                        <span class="text-sm text-gray-800" id="status"></span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-600">说明：</span>
+                        <span class="text-sm text-gray-800" id="message"></span>
+                    </div>
+                    <button id="retryUsername" type="button" hidden></button>
+                </div>
+                <div id="accountPanel" hidden>
+                    <p id="accountIdentity"></p>
+                    <nav id="accountSections" aria-label="用户资料分类"></nav>
+                    <small>仅显示联机数据，用户详情不保存到本机操作日志。</small>
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg card-shadow" id="resultPanel" hidden>
+                <h3 class="text-base font-medium mb-3" id="resultHeading">查询结果</h3>
+                <div class="overflow-x-auto w-full" id="dataTableContainer" tabindex="0">
+                </div>
+            </div>
+            <div class="bg-white p-4 rounded-lg card-shadow">
+                <h3 class="text-base font-medium mb-3">操作日志</h3>
+                <div class="space-y-3" id="operationLogs">
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+.week {display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));text-align:center;align-items:center;gap:8px;line-height:1.4}
+.week b {font-size:.92rem}
+.week .cell {padding:12px 0;border-radius:12px;color:#6c8082;background:#f1f5f5}
+.week .done {background:var(--mint);color:#06736a}
+.week .partial {background:#fff0ce;color:#955411}
+.week .miss {background:#f7e7df;color:#a14f39}
+.legend {display:flex;gap:8px 18px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.legend i {margin-right:4px}
+.legend .done {color:var(--teal)}
+.legend .partial {color:#955411}
+.legend .miss {color:#a14f39}
+@media(max-width:500px){
+ .week{gap:5px}
+ .week small,.week b {font-size:.76rem}
+ .week .cell {border-radius:8px;padding:9px 0}
+ .legend {font-size:.79rem;gap:6px 10px}
+}

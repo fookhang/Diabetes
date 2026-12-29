@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>制定计划 · 糖尿病智能助手</title>
+  <link rel="stylesheet" href="../css/all.min.css">
+  <link rel="stylesheet" href="../css/health.css">
+  <link rel="stylesheet" href="css/form.css">
+  <script defer src="../js/api.js"></script>
+  <script defer src="../js/user.js"></script>
+  <script defer src="../js/health.js"></script>
+  <script defer src="js/getScheme.js"></script>
+</head>
+<body class="health">
+<main class="page narrow">
+  <header class="bar"><div class="row"><a class="back" id="back" href="../index.html?tab=home" aria-label="返回今日"><i class="fas fa-arrow-left"></i></a><h1 id="heading">制定生活计划</h1></div></header>
+  <div id="progress"></div>
+  <div id="loading"><p class="card state busy" role="status">正在读取健康档案…</p></div>
+  <form id="habits" class="stack" hidden>
+    <section class="card stack">
+      <div class="between"><h2>健康档案</h2><a id="edit" class="link" href="../userinfo/diabetesinfo.html?flow=plan&edit=1">修改档案 ›</a></div>
+      <dl id="profileSummary" class="facts"></dl>
+      <details id="assessment" hidden><summary>查看风险筛查参考</summary><p class="sub"></p></details>
+    </section>
+    <section class="card stack" id="questions">
+      <div><h2>你的日常习惯</h2><p class="sub">每项选择一个最符合实际情况的选项。</p></div>
+      <label>其他需求 <small>选填</small>
+        <textarea rows="3" name="suggestion" maxlength="500" placeholder="例如不吃的食物、希望保留的习惯或运动限制"></textarea>
+      </label>
+    </section>
+    <button class="primary">下一步，确认信息 <i class="fas fa-arrow-right"></i></button>
+  </form>
+  <section id="review" class="stack" hidden>
+    <div class="card stack"><h2>确认生活计划信息</h2><dl class="facts" id="summary"></dl></div>
+    <p class="sub" id="tip">将根据以上信息生成并保存饮食和运动计划。建议仅供日常管理参考。</p>
+    <p id="issue" role="alert" class="issue"></p>
+    <div class="actions"><button class="plain" id="previous">上一步</button><button class="primary" id="generate">生成并保存计划</button></div>
+    <p class="sub" id="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

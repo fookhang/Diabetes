@@ -1,0 +1,104 @@
+.model-markdown {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.model-markdown > :first-child {
+    margin-top: 0;
+}
+
+.model-markdown > :last-child {
+    margin-bottom: 0;
+}
+
+.model-markdown :is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 1em 0 .45em;
+}
+
+.model-markdown h1 { font-size: 1.35em; }
+.model-markdown h2 { font-size: 1.2em; }
+.model-markdown h3 { font-size: 1.1em; }
+
+.model-markdown :is(p, ul, ol, blockquote, pre, table) {
+    margin: .55em 0;
+}
+
+.model-markdown :is(ul, ol) {
+    padding-inline-start: 1.6em;
+}
+
+.model-markdown ul { list-style-type: disc; }
+.model-markdown ol { list-style-type: decimal; }
+.model-markdown li + li { margin-top: .25em; }
+
+.model-markdown blockquote {
+    border-inline-start: 3px solid #94a3b8;
+    color: #475569;
+    padding-inline-start: .8em;
+}
+
+.model-markdown a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.model-markdown code {
+    background: #f1f5f9;
+    border-radius: .25rem;
+    font-size: .9em;
+    padding: .1em .25em;
+}
+
+.model-markdown pre {
+    background: #f1f5f9;
+    border-radius: .5rem;
+    overflow-x: auto;
+    padding: .65em .8em;
+    white-space: pre;
+}
+
+.model-markdown pre code { padding: 0; }
+
+.model-markdown table {
+    border-collapse: collapse;
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.model-markdown :is(th, td) {
+    border: 1px solid #cbd5e1;
+    padding: .35em .55em;
+    text-align: start;
+}
+
+.model-markdown th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+.model-markdown hr {
+    border: 0;
+    border-top: 1px solid #cbd5e1;
+    margin: .75em 0;
+}
+
+#thread, #messages-container {overflow-anchor:none}
+.live-reply::after {
+    content:""; display:inline-block; width:7px; height:7px; border-radius:50%;
+    background:#0d9488; animation:reply-pulse 1s infinite alternate; margin:0 4px;
+}
+@keyframes reply-pulse {to {opacity:.22}}
+@media(prefers-reduced-motion:reduce){.live-reply::after{animation:none}}
+
+.reading.model-markdown {font-size:1.05rem;line-height:1.9;color:#2e494b}
+.reading.model-markdown p {margin:0 0 1em}
+.reading.model-markdown :is(h2,h3,h4) {
+    color:#116860;font-size:1.12em;line-height:1.5;
+    margin:1.25em 0 .55em;padding-left:10px;border-left:4px solid #23ae95
+}
+.reading.model-markdown li+li {margin-top:.6em}
+.reading.model-markdown > :last-child {margin-bottom:0}

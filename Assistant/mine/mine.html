@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>账户与设置 · 糖尿病智能助手</title>
+<link rel="stylesheet" href="../css/all.min.css">
+<link rel="stylesheet" href="../css/health.css">
+<link rel="stylesheet" href="../css/model-markdown.css">
+<script defer src="../js/api.js"></script>
+<script defer src="../js/user.js"></script>
+<script defer src="../js/health.js"></script>
+<script defer src="../js/markdown-it.min.js"></script>
+<script defer src="../js/model-markdown.js"></script>
+<script defer src="js/mine.js"></script>
+</head><body class="health">
+<main class="page narrow">
+<header class="bar"><div class="row"><a class="back" href="../index.html?tab=home" target="_top" aria-label="返回今日"><i class="fas fa-arrow-left"></i></a><h1>账户与设置</h1></div></header>
+<div class="stack">
+    <section class="card row" style="background:linear-gradient(110deg,#d9f4ed,#fff)">
+        <img id="userAvatar" width="64" height="64" alt="" src="../img/user2.png" style="border-radius:50%;object-fit:cover;border:3px solid white">
+        <div><p class="sub">当前账户</p><h2 id="userName"></h2></div>
+    </section>
+    <section class="card">
+        <label class="line-link"><span class="row"><i class="tile fas fa-font"></i>放大正文字号</span><input type="checkbox" id="large"></label>
+        <a class="line-link" href="help.html"><span class="row"><i class="tile blue fas fa-circle-question"></i>帮助中心</span><i class="fas fa-chevron-right"></i></a>
+        <template id="adminMenuTemplate">
+            <a class="line-link" href="../AI/adminAI.html" id="adminMenu"><span class="row"><i class="tile violet fas fa-gear"></i>AI 智能管理平台</span><i class="fas fa-chevron-right"></i></a>
+        </template>
+    </section>
+    <p class="sub">文章收藏和咨询记录保存在本机。使用共享设备时，请注意保护个人信息。</p>
+    <button id="logoutBtn" class="plain wide">退出登录</button>
+</div>
+</main>
+</body></html>

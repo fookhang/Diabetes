@@ -1,0 +1,51 @@
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    border: 2px solid #087a70;
+}
+.doctor-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 9999px;
+    border: 2px solid #087a70;
+}
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+}
+.chat-bubble {
+    max-width: 280px;
+}
+.input-container {
+    min-height: 48px;
+}
+.send-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#messages-container{
+    margin-bottom: 65px;
+}
+.msg {
+    white-space: pre-line;
+    padding: 5px;
+}
+details{
+    padding-bottom: 2px;
+}
+.message-text {overflow-wrap:anywhere}
+.send-btn {width:44px;height:44px}
+
+body .h-screen {height:100dvh}
+#messages-container {min-height:0;overscroll-behavior:contain}
+#messages-container .msg {padding:12px 14px;line-height:1.8;font-size:1rem;white-space:normal}
